@@ -43,16 +43,23 @@ CREATE DATABASE vwanou;
 \q
 ```
 
-### Step 3: Verify Virtual Environment is Activated
+### Step 3: Create and Activate the Virtual Environment
 
 ```powershell
 # Navigate to project root
-cd C:\Users\Jifferson Delly\Documents\vibe_coding\VwaNou_AI
+cd path\to\VwaNou
+
+# Create the virtual environment with Python 3.12 (only once; Git ignores this folder)
+# If Python 3.12 is not found, install it first: winget install Python.Python.3.12
+py -3.12 -m venv backend\.venv_backend
 
 # Activate virtual environment
-.\.venv\Scripts\Activate.ps1
+.\backend\.venv_backend\Scripts\Activate.ps1
 
-# Verify (you should see (.venv) in your prompt)
+# Verify (you should see (.venv_backend) in your prompt)
+
+# Install the packages
+python -m pip install -r backend\requirements.txt
 ```
 
 ### Step 4: Apply Database Migrations
@@ -114,8 +121,17 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 - Create the database as shown above
 
 ### ❌ "ModuleNotFoundError: No module named 'alembic'"
-- .venv not activated
-- Run `.\.venv\Scripts\Activate.ps1`
+- Virtual environment not activated, or packages not installed
+- Run `.\backend\.venv_backend\Scripts\Activate.ps1`, then `python -m pip install -r backend\requirements.txt`
+
+### ❌ `git pull` is refused because of `.venv_backend` or `__pycache__` files, or the virtual environment no longer works after it
+- These folders used to be stored in Git by mistake; the update that removed them also deletes those files on your machine
+- From the project root, delete them, run `git pull` again, then redo Step 3:
+```powershell
+Remove-Item -Recurse -Force backend\.venv_backend -ErrorAction SilentlyContinue
+Get-ChildItem backend -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+git pull
+```
 
 ### ❌ "could not connect to server"
 - PostgreSQL is not running

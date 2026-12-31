@@ -33,11 +33,19 @@ Le système est entièrement découplé (Frontend / Backend) :
 Pour faire tourner le projet VwaNou en environnement de développement : 
 
 ### 1. Backend (Lancer l'API FastAPI et PostgreSQL)
-1. Activez votre environnement virtuel Python :
-   `./backend/.venv_backend/Scripts/activate`
-2. Installez les paquets (si nécessaire) via le `requirements.txt` / pip.
-3. Configurez votre `.env` local pour attacher le PostGre (Ex: `DATABASE_URL=postgresql+psycopg2://postgres:VotreMdp@127.0.0.1:5432/vwanou`).
-4. Lancez le serveur avec uvicorn :
+1. Depuis la racine du projet, créez un environnement virtuel avec Python 3.12 (la version utilisée par les contrôles automatiques ; installez-la depuis [python.org](https://www.python.org/downloads/) si vous ne l'avez pas). Cette étape ne se fait qu'une fois ; le dossier reste sur votre machine et Git l'ignore :
+   - Windows (PowerShell) : `py -3.12 -m venv backend/.venv_backend`
+   - macOS / Linux : `python3.12 -m venv backend/.venv_backend`
+2. Activez-le, à chaque nouveau terminal :
+   - Windows (PowerShell) : `.\backend\.venv_backend\Scripts\Activate.ps1`
+   - macOS / Linux : `source backend/.venv_backend/bin/activate`
+3. Installez les paquets :
+   ```bash
+   python -m pip install -r backend/requirements.txt
+   ```
+   Pour lancer aussi les tests, ajoutez `-r backend/requirements-dev.txt`, puis lancez `pytest -q` depuis `backend/`.
+4. Configurez votre `.env` local pour attacher le PostGre (Ex: `DATABASE_URL=postgresql+psycopg2://postgres:VotreMdp@127.0.0.1:5432/vwanou`).
+5. Lancez le serveur avec uvicorn :
    ```bash
    cd backend
    uvicorn app.main:app --reload

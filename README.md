@@ -33,11 +33,19 @@ The system is fully decoupled (frontend / backend):
 To run VwaNou in a development environment:
 
 ### 1. Backend (start the FastAPI API and PostgreSQL)
-1. Activate your Python virtual environment:
-   `./backend/.venv_backend/Scripts/activate`
-2. Install the packages (if needed) from `requirements.txt` with pip.
-3. Set up your local `.env` to connect PostgreSQL (for example: `DATABASE_URL=postgresql+psycopg2://postgres:YourPassword@127.0.0.1:5432/vwanou`).
-4. Start the server with uvicorn:
+1. From the project root, create a virtual environment with Python 3.12 (the version used by the CI; install it from [python.org](https://www.python.org/downloads/) if you do not have it). You only do this once; the folder stays on your machine and is ignored by Git:
+   - Windows (PowerShell): `py -3.12 -m venv backend/.venv_backend`
+   - macOS / Linux: `python3.12 -m venv backend/.venv_backend`
+2. Activate it, each time you open a new terminal:
+   - Windows (PowerShell): `.\backend\.venv_backend\Scripts\Activate.ps1`
+   - macOS / Linux: `source backend/.venv_backend/bin/activate`
+3. Install the packages:
+   ```bash
+   python -m pip install -r backend/requirements.txt
+   ```
+   To run the tests as well, add `-r backend/requirements-dev.txt`, then run `pytest -q` from `backend/`.
+4. Set up your local `.env` to connect PostgreSQL (for example: `DATABASE_URL=postgresql+psycopg2://postgres:YourPassword@127.0.0.1:5432/vwanou`).
+5. Start the server with uvicorn:
    ```bash
    cd backend
    uvicorn app.main:app --reload
