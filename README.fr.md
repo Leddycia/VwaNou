@@ -2,6 +2,8 @@
 
 [English](README.md) · **Français**
 
+![État des contrôles](https://github.com/Leddycia/VwaNou/actions/workflows/ci.yml/badge.svg)
+
 VwaNou est une application Web moderne de cartographie interactive conçue pour centraliser le signalement, la visualisation, et l'alerte des incidents de sécurité au sein d'une communauté. Cette plateforme connecte directement les citoyens, les entités vérifiées (ONG, Journalistes, Police), et les administrateurs pour créer un environnement d'entraide géographique en temps réel.
 
 ## Fonctionnalités Principales

@@ -2,6 +2,8 @@
 
 **English** · [Français](README.fr.md)
 
+![CI status](https://github.com/Leddycia/VwaNou/actions/workflows/ci.yml/badge.svg)
+
 VwaNou is a modern interactive mapping web app that brings together the reporting, display and alerting of safety incidents within a community. The platform directly connects citizens, verified entities (NGOs, journalists, police) and administrators, so that people can help each other on a map in real time.
 
 ## Main features
